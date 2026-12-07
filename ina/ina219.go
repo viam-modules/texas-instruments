@@ -308,6 +308,16 @@ func (d *ina) Power(ctx context.Context, extra map[string]interface{}) (float64,
 	return power, nil
 }
 
+// BatteryPercent is not supported by the ina power sensors.
+func (d *ina) BatteryPercent(ctx context.Context, extra map[string]interface{}) (float64, bool, error) {
+	return 0, false, errors.New("battery percent is not supported by the " + d.model)
+}
+
+// Properties reports that neither battery percent nor charging state are supported.
+func (d *ina) Properties(ctx context.Context, extra map[string]interface{}) (*powersensor.Properties, error) {
+	return &powersensor.Properties{}, nil
+}
+
 // Readings returns a map with voltage, current, power and isAC.
 func (d *ina) Readings(ctx context.Context, extra map[string]interface{}) (map[string]interface{}, error) {
 	volts, isAC, err := d.Voltage(ctx, nil)
